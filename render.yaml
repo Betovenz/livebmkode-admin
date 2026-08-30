@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: livebmkode-admin
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        sync: false
+      - key: LIVEBMKODE_ADMIN_USER
+        sync: false
+      - key: LIVEBMKODE_ADMIN_PASSWORD
+        sync: false
